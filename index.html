@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFAS | Premium Tea Lounge - Colombo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;color:#fff;background:#0f0b08;overflow-x:hidden}
+    h1,h2,h3{font-family:'Playfair Display',serif}
+    /* BACKGROUND SLIDESHOW */
+    .bg{position:fixed;inset:0;z-index:-2}
+    .bg img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;transform:scale(1.05)}
+    .bg img.active{opacity:1;transform:scale(1)}
+    .overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.75),rgba(0,0,0,0.6),rgba(15,11,8,1));z-index:-1}
+    /* NAV */
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;position:fixed;top:0;width:100%;z-index:10;background:rgba(0,0,0,0.35);backdrop-filter:blur(10px)}
+    .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;letter-spacing:3px}
+    .logo span{color:#D4AF37}
+    .call-top{background:#D4AF37;color:#000;padding:11px 20px;border-radius:100px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:0.5px}
+    .call-top:hover{background:#fff}
+    /* HERO */
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 40px}
+    .badge{border:1px solid #D4AF37;color:#D4AF37;padding:8px 18px;border-radius:100px;font-size:12px;letter-spacing:3px;margin-bottom:22px}
+    .hero h1{font-size:72px;line-height:1.05;max-width:900px}
+    .hero h1 em{color:#D4AF37;font-style:italic}
+    .hero p{margin:22px 0 32px;max-width:620px;color:#ddd;font-size:17px;line-height:1.7;font-weight:300}
+    .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .btn{padding:16px 32px;border-radius:100px;text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+    .btn-gold{background:#D4AF37;color:#000}
+    .btn-white{background:#fff;color:#000}
+    .btn-outline{border:1px solid #fff;color:#fff}
+    .info{margin-top:28px;display:flex;gap:22px;flex-wrap:wrap;justify-content:center;font-size:13px;color:#ccc}
+    /* SECTION */
+    .section{padding:70px 6%;background:#0f0b08}
+    .section h2{font-size:42px;text-align:center}
+    .section h2 span{color:#D4AF37}
+    .sub{text-align:center;color:#aaa;margin:12px auto 40px;max-width:600px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1050px;margin:auto}
+    .card{background:#1d1610;border:1px solid #33281f;border-radius:22px;overflow:hidden;text-align:left}
+    .card img{width:100%;height:200px;object-fit:cover}
+    .card-body{padding:22px}
+    .card-body h3{font-size:22px;margin-bottom:6px}
+    .card-body p{color:#bbb;font-size:14px;line-height:1.6}
+    .price{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    .price b{font-size:22px;color:#D4AF37}
+    .price a{background:#D4AF37;color:#000;padding:9px 16px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1050px;margin:auto;align-items:center}
+    .about img{width:100%;height:420px;object-fit:cover;border-radius:22px}
+    .about h2{text-align:left;font-size:42px}
+    .about p{color:#bbb;line-height:1.8;margin:16px 0}
+    .tick{list-style:none;margin-top:10px}
+    .tick li{margin:10px 0;font-size:15px}
+    .tick li::before{content:"✓ ";color:#D4AF37;font-weight:800}
+    .visit{background:#D4AF37;color:#000;text-align:center;padding:60px 20px;border-radius:24px;max-width:1050px;margin:0 auto}
+    .visit h2{font-size:38px}
+    .visit p{margin:12px 0 26px}
+    .visit a{background:#000;color:#fff;padding:15px 30px;border-radius:100px;text-decoration:none;font-weight:700;display:inline-block}
+    footer{padding:28px;text-align:center;color:#777;font-size:13px}
+    .whatsapp{position:fixed;bottom:22px;right:22px;background:#25D366;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+    @media(max-width:750px){.hero h1{font-size:42px}.grid,.about{grid-template-columns:1fr}.logo{font-size:24px}.call-top{padding:9px 14px}.about img{height:280px}.section h2,.about h2{font-size:32px}.hero{padding-top:110px}}
+  </style>
+</head>
+<body>
+
+<div class="bg">
+  <img class="active" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=1400&q=80">
+  <img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=1400&q=80">
+  <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?w=1400&q=80">
+  <img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=1400&q=80">
+</div>
+<div class="overlay"></div>
+
+<header>
+  <div class="logo">INFAS<span>.</span></div>
+  <a class="call-top" href="tel:+94771234567">📞 CALL NOW</a>
+</header>
+
+<section class="hero">
+  <div class="badge">✦ PREMIUM TEA LOUNGE • COLOMBO ✦</div>
+  <h1>Where Every Cup<br><em>Tells A Story.</em></h1>
+  <p>Experience the finest Ceylon tea, brewed to perfection. From classic Milk Tea to our signature INFAS Royal Masala Tea — crafted for true tea lovers.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="https://wa.me/94771234567?text=Hi%20INFAS!%20I%20want%20to%20Book%20a%20Table">BOOK NOW →</a>
+    <a class="btn btn-white" href="https://maps.google.com/?q=Colombo">📍 LOCATION</a>
+    <a class="btn btn-outline" href="tel:+94771234567">CALL NOW</a>
+  </div>
+  <div class="info"><span>⭐ 4.9 Rated - 2,500+ Happy Customers</span><span>⏰ Open Daily: 6 AM - 11 PM</span><span>📞 077 123 4567</span></div>
+</section>
+
+<section class="section">
+  <h2>Our <span>Signature Menu</span></h2>
+  <p class="sub">Handpicked leaves, fresh milk and authentic Sri Lankan flavours. Premium taste at an honest price.</p>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800"><div class="card-body"><h3>INFAS Royal Tea</h3><p>Our signature masala tea with cardamom, ginger & secret spices.</p><div class="price"><b>Rs. 350</b><a href="https://wa.me/94771234567?text=I%20want%20INFAS%20Royal%20Tea">Order</a></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=800"><div class="card-body"><h3>Classic Ceylon Milk Tea</h3><p>Traditional Sri Lankan Kiri The, rich, creamy and perfectly sweet.</p><div class="price"><b>Rs. 180</b><a href="https://wa.me/94771234567?text=I%20want%20Milk%20Tea">Order</a></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1556881286-fc6915169721?w=800"><div class="card-body"><h3>Fresh Ginger Tea</h3><p>Fresh ginger, honey and lemon. Perfect for a refreshing evening.</p><div class="price"><b>Rs. 250</b><a href="https://wa.me/94771234567?text=I%20want%20Ginger%20Tea">Order</a></div></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=900">
+    <div>
+      <h2>More Than Just <span>Tea.</span><br>It’s An Experience.</h2>
+      <p>At INFAS, we don’t just serve tea. We create a calm, premium space for friends, families and tea lovers to relax, talk and enjoy.</p>
+      <ul class="tick"><li>100% Pure Ceylon Tea Leaves</li><li>Freshly Brewed On Every Order</li><li>Premium Lounge Seating & Calm Ambience</li><li>Fast Takeaway & Easy WhatsApp Ordering</li></ul>
+      <br><a class="btn btn-gold" href="https://wa.me/94771234567?text=Hi%20INFAS!%20Tell%20me%20more">Chat On WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="visit">
+    <h2>Visit Us Today</h2>
+    <p>Colombo • Open Daily 6 AM - 11 PM • Free Parking Available</p>
+    <a href="https://maps.google.com/?q=Colombo">📍 GET LOCATION</a>&nbsp;&nbsp;<a href="tel:+94771234567">📞 CALL NOW</a>
+  </div>
+</section>
+
+<footer>© 2026 INFAS Premium Tea Lounge • Colombo, Sri Lanka • Crafted With Love</footer>
+<a class="whatsapp" href="https://wa.me/94771234567">💬</a>
+
+<script>
+  let imgs=document.querySelectorAll('.bg img');let i=0;
+  setInterval(()=>{imgs[i].classList.remove('active');i=(i+1)%imgs.length;imgs[i].classList.add('active')},4000);
+</script>
+</body>
+</html>
